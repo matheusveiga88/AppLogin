@@ -16,7 +16,7 @@ public class DataConfiguration {
         dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
         dataSource.setUrl("jdbc:mysql://localhost:3306/appLogin");
         dataSource.setUsername("root");
-        dataSource.setPassword("Maluvaso_88");
+        dataSource.setPassword("");
 
         return dataSource;
     }
