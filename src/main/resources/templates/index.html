@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema ERP — Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #090617;
+            color: #ffffff;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Menu Lateral (Sidebar) */
+        .sidebar {
+            width: 240px;
+            background-color: #14102e;
+            border-right: 2px solid #ff2a85;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #00f0ff;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff2a85;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .menu a {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background-color: rgba(0, 240, 255, 0.12);
+            color: #00f0ff;
+            border-left: 3px solid #ff2a85;
+        }
+
+        .btn-logout {
+            padding: 0.75rem;
+            text-align: center;
+            border: 1px solid #ff2a85;
+            border-radius: 6px;
+            color: #ff2a85;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-logout:hover {
+            background-color: #ff2a85;
+            color: #ffffff;
+        }
+
+        /* Área Principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #090617 0%, #14102e 100%);
+        }
+
+        /* Cabeçalho Superior */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background-color: #14102e;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+        }
+
+        header h2 {
+            font-size: 1.25rem;
+            color: #ffffff;
+        }
+
+        .user-info {
+            font-size: 0.9rem;
+            color: #00f0ff;
+            font-weight: bold;
+        }
+
+        /* Corpo do Dashboard */
+        .dashboard-body {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        /* Cards de Resumo (KPIs) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .kpi-card {
+            background-color: #14102e;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .kpi-card span {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-card h3 {
+            font-size: 1.8rem;
+            color: #00f0ff;
+            margin-top: 0.5rem;
+        }
+
+        .kpi-card.highlight {
+            border-color: #ff2a85;
+        }
+
+        .kpi-card.highlight h3 {
+            color: #ff2a85;
+        }
+
+        /* Tabela de Movimentações / Registros */
+        .table-container {
+            background-color: #14102e;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .table-header h3 {
+            color: #00f0ff;
+            font-size: 1.15rem;
+        }
+
+        .btn-new {
+            padding: 0.55rem 1rem;
+            background-color: #ff2a85;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-new:hover {
+            background-color: #d91b6c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            color: #94a3b8;
+            padding: 0.8rem;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        td {
+            padding: 0.9rem 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+        }
+
+        .status {
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .status.ok {
+            background-color: rgba(0, 240, 255, 0.15);
+            color: #00f0ff;
+        }
+
+        .status.pending {
+            background-color: rgba(255, 42, 133, 0.15);
+            color: #ff2a85;
+        }
+
+        /* Responsividade simples para telas menores */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid #ff2a85;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra Lateral -->
+    <aside class="sidebar">
+        <a href="/" class="logo">NEXUS<span>ERP</span></a>
+
+        <ul class="menu">
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#" onclick="alert('Módulo de Clientes')">Clientes</a></li>
+            <li><a href="#" onclick="alert('Módulo de Produtos / Estoque')">Produtos e Estoque</a></li>
+            <li><a href="#" onclick="alert('Módulo de Vendas / Pedidos')">Vendas e Pedidos</a></li>
+            <li><a href="#" onclick="alert('Módulo Financeiro')">Financeiro</a></li>
+        </ul>
+
+        <a href="/login" class="btn-logout">Sair do Sistema</a>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-content">
+        <header>
+            <h2>Visão Geral</h2>
+            <div class="user-info">Olá, Administrador</div>
+        </header>
+
+        <div class="dashboard-body">
+            <!-- Cartões de Indicadores -->
+            <div class="kpi-grid">
+                <div class="kpi-card highlight">
+                    <span>Faturamento do Mês</span>
+                    <h3>R$ 18.450,00</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <span>Pedidos Realizados</span>
+                    <h3>124</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <span>Clientes Ativos</span>
+                    <h3>58</h3>
+                </div>
+
+                <div class="kpi-card">
+                    <span>Itens em Estoque</span>
+                    <h3>342</h3>
+                </div>
+            </div>
+
+            <!-- Tabela de Registros Recentes -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Últimas Movimentações</h3>
+                    <button class="btn-new" onclick="alert('Abrir formulário de novo registro')">+ Novo
+                        Registro</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente / Descrição</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#00142</td>
+                            <td>Empresa Alpha Ltda</td>
+                            <td>22/12/2026</td>
+                            <td>R$ 1.250,00</td>
+                            <td><span class="status ok">Concluído</span></td>
+                        </tr>
+                        <tr>
+                            <td>#00141</td>
+                            <td>Comércio Beta ME</td>
+                            <td>22/12/2026</td>
+                            <td>R$ 890,00</td>
+                            <td><span class="status pending">Pendente</span></td>
+                        </tr>
+                        <tr>
+                            <td>#00140</td>
+                            <td>João Silva</td>
+                            <td>21/12/2026</td>
+                            <td>R$ 430,00</td>
+                            <td><span class="status ok">Concluído</span></td>
+                        </tr>
+                        <tr>
+                            <td>#00139</td>
+                            <td>Distribuidora Gama</td>
+                            <td>20/12/2026</td>
+                            <td>R$ 3.100,00</td>
+                            <td><span class="status ok">Concluído</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

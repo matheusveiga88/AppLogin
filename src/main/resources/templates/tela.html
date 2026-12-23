@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - tela</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #090617;
+            background-image: linear-gradient(135deg, #090617 0%, #1b1438 100%);
+            color: #ffffff;
+        }
+
+        .login-box {
+            background-color: #14102e;
+            border: 2px solid #ff2a85;
+            border-radius: 12px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 0 25px rgba(255, 42, 133, 0.3);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #00f0ff;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #090617;
+            border: 1px solid #00f0ff;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #ff2a85;
+        }
+
+        .error-message {
+            color: #ff2a85;
+            background-color: rgba(255, 42, 133, 0.15);
+            border: 1px solid #ff2a85;
+            padding: 0.7rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 0.85rem;
+            background-color: #ff2a85;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .btn-login:hover {
+            background-color: #d91b6c;
+        }
+
+        .links {
+            margin-top: 1.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .links a {
+            color: #00f0ff;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>LOGIN</h2>
+        
+        <form action="/login" method="post">
+            <div class="input-group">
+                <label for="email">Usuário ou E-mail</label>
+                <input type="text" id="email" name="email" placeholder="Digite seu usuário" required>
+            </div>
+
+            <div class="input-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+            </div>
+
+            <div th:if="${mensagem != null}" class="error-message">
+                <span th:text="${mensagem}"></span>
+            </div>
+
+            <button type="submit" class="btn-login">Entrar</button>
+
+            <div class="links">
+                <a href="#">Esqueci a senha</a> • <a href="/cadastroUsuario">Criar conta</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
